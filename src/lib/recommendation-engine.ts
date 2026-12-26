@@ -2,29 +2,27 @@ import type { Job, User } from './types';
 import { isOpenToAllCountries } from './worldwide';
 
 export interface DetailedRecommendationWeights {
-  skillsMatch: number;          // 0.25 (25%)
-  preferredJobTitles: number;   // 0.15 (15%)
-  locationMatch: number;        // 0.15 (15%)
+  skillsMatch: number;          // 0.27 (27%)
+  preferredJobTitles: number;   // 0.16 (16%)
+  locationMatch: number;        // 0.16 (16%)
   experienceMatch: number;      // 0.10 (10%)
   remotePreference: number;     // 0.08 (8%)
   employmentType: number;       // 0.07 (7%)
   salaryExpectation: number;    // 0.05 (5%)
   preferredIndustries: number;  // 0.05 (5%)
-  visaSponsorship: number;      // 0.04 (4%)
   workAuthorization: number;    // 0.03 (3%)
   preferredLanguages: number;   // 0.03 (3%)
 }
 
 export const DEFAULT_DETAILED_WEIGHTS: DetailedRecommendationWeights = {
-  skillsMatch: 0.25,
-  preferredJobTitles: 0.15,
-  locationMatch: 0.15,
+  skillsMatch: 0.27,
+  preferredJobTitles: 0.16,
+  locationMatch: 0.16,
   experienceMatch: 0.10,
   remotePreference: 0.08,
   employmentType: 0.07,
   salaryExpectation: 0.05,
   preferredIndustries: 0.05,
-  visaSponsorship: 0.04,
   workAuthorization: 0.03,
   preferredLanguages: 0.03,
 };
@@ -259,17 +257,7 @@ export function calculateInternationalJobMatch(
     indScore = 0.7;
   }
 
-  // 9. Visa Sponsorship Requirement (4%)
-  let visaScore = 1.0;
-  const userVisa = user.visaRequirement || '';
-  const jobSponsorship = (job as any).visaSponsorship || (job as any).visa_sponsorship;
-  if (userVisa.toLowerCase().includes('requires') || userVisa.toLowerCase().includes('sponsorship')) {
-    visaScore = jobSponsorship ? 1.0 : 0.2;
-  } else {
-    visaScore = 1.0;
-  }
-
-  // 10. Work Authorization (3%)
+  // 9. Work Authorization (3%)
   let authScore = 0.7;
   const userAuth = user.workAuthorization || [];
   if (userAuth.length > 0 && job.country) {
@@ -278,7 +266,7 @@ export function calculateInternationalJobMatch(
     authScore = 0.8;
   }
 
-  // 11. Preferred Languages (3%)
+  // 10. Preferred Languages (3%)
   let langScore = 0.8;
   const userLangs = user.preferredLanguages || [];
   const jobLangs = (job as any).languages || [];
@@ -297,7 +285,6 @@ export function calculateInternationalJobMatch(
     empScore * weights.employmentType +
     salaryScore * weights.salaryExpectation +
     indScore * weights.preferredIndustries +
-    visaScore * weights.visaSponsorship +
     authScore * weights.workAuthorization +
     langScore * weights.preferredLanguages;
 
@@ -314,7 +301,6 @@ export function calculateInternationalJobMatch(
       employmentType: Math.round(empScore * 100),
       salaryExpectation: Math.round(salaryScore * 100),
       preferredIndustries: Math.round(indScore * 100),
-      visaSponsorship: Math.round(visaScore * 100),
       workAuthorization: Math.round(authScore * 100),
       preferredLanguages: Math.round(langScore * 100),
     },

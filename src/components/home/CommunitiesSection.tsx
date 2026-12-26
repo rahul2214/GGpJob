@@ -32,16 +32,6 @@ const FEATURED_COMMUNITIES = [
     hotTopic: "Staff Engineer Hiring Thread"
   },
   {
-    id: "visa-relocation",
-    name: "Global Visa & Relocation",
-    category: "Mobility",
-    description: "Guidance on H1B, EU Blue Card, UK sponsorship, and international employer lists.",
-    membersCount: "19.1k",
-    activeNow: 412,
-    topics: ["H1B Transfers", "EU Blue Card", "Relocation"],
-    hotTopic: "Companies Offering German Visa Sponsorship"
-  },
-  {
     id: "system-design",
     name: "Distributed Systems & Cloud",
     category: "Engineering",

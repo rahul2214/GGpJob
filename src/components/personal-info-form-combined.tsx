@@ -30,7 +30,6 @@ const formSchema = z.object({
   gender: z.string().min(1, "Please select gender."),
   maritalStatus: z.string().min(1, "Please select marital status."),
   dateOfBirth: z.string().min(1, "Please provide your date of birth."),
-  category: z.string().min(1, "Please select your category."),
   disabilityStatus: z.string().min(1, "Please select disability status."),
   militaryExperience: z.string().min(1, "Please select military experience."),
   careerBreak: z.string().min(1, "Please select career break status."),
@@ -54,7 +53,6 @@ export function PersonalInfoFormCombined({ user, onSuccess }: PersonalInfoFormCo
       gender: user.gender || "",
       maritalStatus: user.maritalStatus || "",
       dateOfBirth: user.dateOfBirth || "",
-      category: user.category || "",
       disabilityStatus: user.disabilityStatus || "",
       militaryExperience: user.militaryExperience || "",
       careerBreak: user.careerBreak || "",
@@ -70,7 +68,6 @@ export function PersonalInfoFormCombined({ user, onSuccess }: PersonalInfoFormCo
       gender: user.gender || "",
       maritalStatus: user.maritalStatus || "",
       dateOfBirth: user.dateOfBirth || "",
-      category: user.category || "",
       disabilityStatus: user.disabilityStatus || "",
       militaryExperience: user.militaryExperience || "",
       careerBreak: user.careerBreak || "",
@@ -243,30 +240,6 @@ export function PersonalInfoFormCombined({ user, onSuccess }: PersonalInfoFormCo
                                   />
                               </PopoverContent>
                           </Popover>
-                          <FormMessage />
-                      </FormItem>
-                  )}
-              />
-              <FormField
-                  control={form.control}
-                  name="category"
-                  render={({ field }) => (
-                      <FormItem>
-                          <FormLabel>Category</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value || ''}>
-                              <FormControl>
-                                  <SelectTrigger className="rounded-xl border-slate-200 focus:ring-indigo-500">
-                                      <SelectValue placeholder="Select category" />
-                                  </SelectTrigger>
-                              </FormControl>
-                              <SelectContent>
-                                  <SelectItem value="General">General</SelectItem>
-                                  <SelectItem value="OBC">OBC</SelectItem>
-                                  <SelectItem value="SC">SC</SelectItem>
-                                  <SelectItem value="ST">ST</SelectItem>
-                                  <SelectItem value="EWS">EWS</SelectItem>
-                              </SelectContent>
-                          </Select>
                           <FormMessage />
                       </FormItem>
                   )}

@@ -474,10 +474,6 @@ export default function ProfilePage() {
                                                         <p className="text-slate-400 mb-1">Date of Birth</p>
                                                         <p className="font-bold text-slate-700">{user.dateOfBirth ? format(new Date(user.dateOfBirth), 'PPP') : 'Not specified'}</p>
                                                     </div>
-                                                    <div>
-                                                        <p className="text-slate-400 mb-1">Category</p>
-                                                        <p className="font-bold text-slate-700">{user.category || 'Not specified'}</p>
-                                                    </div>
                                                 </div>
                                                 <div className="pt-4 border-t border-slate-200/60">
                                                     <p className="text-slate-400 mb-2 text-xs font-bold uppercase tracking-wider">Diversity & Inclusion</p>

@@ -325,6 +325,20 @@ export function CompanyLogo({
           src={currentSrc}
           alt={`${safeName} logo`}
           className={cn("w-full h-full object-contain transition-opacity duration-200", imgSizeClasses)}
+          onLoad={(e) => {
+            const { naturalWidth, naturalHeight } = e.currentTarget;
+            const isTinyDefaultFavicon =
+              currentSrc.includes('google.com/s2/favicons') &&
+              naturalWidth <= 16 &&
+              naturalHeight <= 16;
+            if (naturalWidth <= 1 || naturalHeight <= 1 || isTinyDefaultFavicon) {
+              if (candidateIndex + 1 < candidateUrls.length) {
+                setCandidateIndex(prev => prev + 1);
+              } else {
+                setAllFailed(true);
+              }
+            }
+          }}
           onError={() => {
             if (candidateIndex + 1 < candidateUrls.length) {
               setCandidateIndex(prev => prev + 1);

@@ -24,7 +24,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { useEffect, useState, useRef } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useRouter } from "next/navigation";
-import { User, CompanySize, VisaRequirement, NoticePeriod } from "@/lib/types";
+import { User, CompanySize, NoticePeriod } from "@/lib/types";
 import { parsePhoneNumber } from "@/utils/country-codes";
 import { CountryCodeSelect } from "./country-code-select";
 import { Switch } from "@/components/ui/switch";
@@ -248,8 +248,6 @@ const formSchema = z.object({
     openToRelocate: z.boolean().optional(),
     openWorldwide: z.boolean().optional(),
     workAuthorization: z.array(z.string()).optional(),
-    visaRequirement: z.string().optional(),
-    visaRequirementId: z.number().nullable().optional(),
     workplaceTypeId: z.coerce.number().optional().nullable(),
     preferredLanguages: z.array(z.string()).optional(),
 });
@@ -265,7 +263,6 @@ export function ProfileForm({ user, isEditingPage = false }: ProfileFormProps) {
     const { toast } = useToast();
     const { setUser } = useUser();
     const [companySizes, setCompanySizes] = useState<CompanySize[]>([]);
-    const [visaRequirements, setVisaRequirements] = useState<VisaRequirement[]>([]);
     const [workplaceTypes, setWorkplaceTypes] = useState<{ id: number; name: string }[]>([]);
     const [noticePeriods, setNoticePeriods] = useState<NoticePeriod[]>([]);
     const isMobile = useIsMobile();
@@ -283,7 +280,6 @@ export function ProfileForm({ user, isEditingPage = false }: ProfileFormProps) {
     const [isLoadingStates, setIsLoadingStates] = useState(false);
     const [isLoadingCities, setIsLoadingCities] = useState(false);
     const [isLoadingCompanySizes, setIsLoadingCompanySizes] = useState(false);
-    const [isLoadingVisaRequirements, setIsLoadingVisaRequirements] = useState(false);
     const [isLoadingWorkplaceTypes, setIsLoadingWorkplaceTypes] = useState(false);
     const [isLoadingNoticePeriods, setIsLoadingNoticePeriods] = useState(false);
 
@@ -390,20 +386,6 @@ export function ProfileForm({ user, isEditingPage = false }: ProfileFormProps) {
         }
     };
 
-    const fetchVisaRequirements = async () => {
-        if (visaRequirements.length > 0 || isLoadingVisaRequirements) return;
-        setIsLoadingVisaRequirements(true);
-        try {
-            const res = await fetch('/api/visa-requirements');
-            const data = await res.json();
-            if (Array.isArray(data)) setVisaRequirements(data);
-        } catch (err) {
-            console.error("Failed to load visa requirements", err);
-        } finally {
-            setIsLoadingVisaRequirements(false);
-        }
-    };
-
     const fetchWorkplaceTypes = async () => {
         if (workplaceTypes.length > 0 || isLoadingWorkplaceTypes) return;
         setIsLoadingWorkplaceTypes(true);
@@ -474,8 +456,6 @@ export function ProfileForm({ user, isEditingPage = false }: ProfileFormProps) {
             openToRelocate: user.openToRelocate ?? user.openToRelocation ?? false,
             openWorldwide: user.openWorldwide ?? false,
             workAuthorization: user.workAuthorization || [],
-            visaRequirement: user.visaRequirement || "",
-            visaRequirementId: (user as any).visaRequirementId || (user as any).visa_requirement_id || null,
             workplaceTypeId: (user as any).workplaceTypeId || (user as any).workplace_type_id || null,
             preferredLanguages: user.preferredLanguages || [],
         },
@@ -534,8 +514,6 @@ export function ProfileForm({ user, isEditingPage = false }: ProfileFormProps) {
             openToRelocate: user.openToRelocate ?? user.openToRelocation ?? false,
             openWorldwide: user.openWorldwide ?? false,
             workAuthorization: user.workAuthorization || [],
-            visaRequirement: user.visaRequirement || "",
-            visaRequirementId: (user as any).visaRequirementId || (user as any).visa_requirement_id || null,
             workplaceTypeId: (user as any).workplaceTypeId || (user as any).workplace_type_id || null,
             preferredLanguages: user.preferredLanguages || [],
         });
@@ -997,69 +975,6 @@ export function ProfileForm({ user, isEditingPage = false }: ProfileFormProps) {
                                                     ))}
                                                     {workplaceTypes.length === 0 && currentWpId && currentLabel && (
                                                         <SelectItem value={String(currentWpId)}>
-                                                            {currentLabel}
-                                                        </SelectItem>
-                                                    )}
-                                                </SelectContent>
-                                            </Select>
-                                            <FormMessage />
-                                        </FormItem>
-                                    );
-                                }}
-                            />
-                            <FormField
-                                control={form.control}
-                                name="visaRequirement"
-                                render={({ field }) => {
-                                    const currentId = form.watch("visaRequirementId");
-                                    const currentName = field.value || form.watch("visaRequirement") || user.visaRequirement || "";
-
-                                    // Match by ID or Name
-                                    const activeObj = visaRequirements.find(
-                                        v => (currentId && v.id === currentId) || (currentName && v.name.toLowerCase() === currentName.toLowerCase())
-                                    );
-                                    const currentLabel = activeObj?.name || currentName || "";
-                                    const selectValue = activeObj ? activeObj.id.toString() : (currentId ? currentId.toString() : (currentName ? currentName : ""));
-
-                                    return (
-                                        <FormItem>
-                                            <FormLabel className="text-slate-600">Visa / Sponsorship Requirement</FormLabel>
-                                            <Select 
-                                                onOpenChange={(isOpen) => {
-                                                    if (isOpen && visaRequirements.length === 0) {
-                                                        fetchVisaRequirements();
-                                                    }
-                                                }}
-                                                onValueChange={(val) => {
-                                                    const matched = visaRequirements.find(v => v.id.toString() === val || v.name === val);
-                                                    const vName = matched ? matched.name : val;
-                                                    const vId = matched ? matched.id : null;
-                                                    field.onChange(vName);
-                                                    form.setValue("visaRequirementId", vId);
-                                                }} 
-                                                value={selectValue}
-                                            >
-                                                <FormControl>
-                                                    <SelectTrigger>
-                                                        <SelectValue placeholder="Select visa status">
-                                                            {currentLabel || undefined}
-                                                        </SelectValue>
-                                                    </SelectTrigger>
-                                                </FormControl>
-                                                <SelectContent>
-                                                    {isLoadingVisaRequirements && (
-                                                        <div className="flex items-center justify-center p-3 text-xs text-slate-400 gap-2">
-                                                            <LoaderCircle className="w-3.5 h-3.5 animate-spin text-indigo-500" />
-                                                            Loading options...
-                                                        </div>
-                                                    )}
-                                                    {visaRequirements.map((v) => (
-                                                        <SelectItem key={v.id} value={v.id.toString()}>
-                                                            {v.name}
-                                                        </SelectItem>
-                                                    ))}
-                                                    {visaRequirements.length === 0 && selectValue && currentLabel && (
-                                                        <SelectItem value={selectValue}>
                                                             {currentLabel}
                                                         </SelectItem>
                                                     )}

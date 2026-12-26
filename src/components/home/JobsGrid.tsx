@@ -33,7 +33,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 7,
     maxExperience: 15,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://careers.microsoft.com/us/en/job/1684920/Principal-Cloud-Solutions-Architect",
     description: "Architect scalable, high-availability multi-region cloud infrastructure on Microsoft Azure for Fortune 500 enterprise customers.",
@@ -57,7 +56,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 6,
     maxExperience: 12,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://careers.google.com/jobs/results/148290381023019/Senior-Staff-AI-Engineer",
     description: "Design distributed TPU/GPU training infrastructure and vLLM inference frameworks powering Gemini models across Google Cloud.",
@@ -81,7 +79,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 5,
     maxExperience: 10,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://amazon.jobs/en/jobs/2591029/Lead-Full-Stack-Engineer",
     description: "Drive low-latency checkout systems and multi-currency processing handling 50,000+ RPS with 99.999% reliability.",
@@ -105,7 +102,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 6,
     maxExperience: 14,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://www.metacareers.com/jobs/9281039581023/Staff-ML-Infrastructure-Engineer",
     description: "Optimize PyTorch compiler pipelines (TorchDynamo, Inductor) and distributed fault-tolerance for 32k+ H100 GPU clusters.",
@@ -129,7 +125,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 4,
     maxExperience: 9,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://stripe.com/jobs/listing/senior-backend-payments-engineer/581092",
     description: "Design zero-downtime financial ledger systems with multi-currency reconciliation across 45+ countries.",
@@ -153,7 +148,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 5,
     maxExperience: 11,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://jobs.apple.com/en-us/details/200492810/Lead-iOS-Systems-Performance-Engineer",
     description: "Lead low-level Swift & C++ performance optimization for iOS, macOS, and visionOS frameworks on Apple Silicon.",
@@ -177,7 +171,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 6,
     maxExperience: 12,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://salesforce.wd1.myworkdayjobs.com/External_Career_Site/job/Hyderabad/Principal-DevOps-Engineer_JR198203",
     description: "Automate Kubernetes cluster orchestration, GitOps pipelines, and mesh networking across Hyperforce AWS/GCP regions.",
@@ -201,7 +194,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 5,
     maxExperience: 10,
-    visaSponsorship: true,
     domain: "Data",
     jobLink: "https://jobs.netflix.com/jobs/281093849/Senior-Data-Engineer",
     description: "Architect real-time streaming telemetry data pipelines processing trillions of events per day using Flink and Spark.",
@@ -225,7 +217,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 4,
     maxExperience: 10,
-    visaSponsorship: true,
     domain: "Engineering",
     jobLink: "https://www.tesla.com/careers/search/job/autopilot-embedded-software-engineer-219403",
     description: "Write hard real-time C++ embedded control software for Tesla Full Self-Driving (FSD) onboard computers.",
@@ -249,7 +240,6 @@ const FALLBACK_JOBS = [
     salaryCurrency: "USD",
     minExperience: 5,
     maxExperience: 12,
-    visaSponsorship: true,
     domain: "Design",
     jobLink: "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Senior-UX-Architect_R139201",
     description: "Design accessible, modular Spectrum design system components and define UX guidelines for Firefly generative AI creation workflows.",
@@ -589,11 +579,6 @@ export function JobsGrid() {
                             <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 px-1.5 py-0.5 rounded">
                               <CheckCircle2 className="w-2.5 h-2.5" /> Verified
                             </span>
-                            {job.visaSponsorship && (
-                              <span className="inline-flex items-center text-[10px] font-semibold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 px-1.5 py-0.5 rounded">
-                                Visa Sponsored
-                              </span>
-                            )}
                           </div>
                         </div>
                       </div>

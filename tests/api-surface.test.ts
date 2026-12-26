@@ -36,7 +36,6 @@ const INTENTIONALLY_PUBLIC = new Set([
   '/api/notice-periods',
   '/api/skills',
   '/api/workplace-types',
-  '/api/visa-requirements',
   '/api/screening-question-types',
   '/api/payments/prices',
   '/api/geo',

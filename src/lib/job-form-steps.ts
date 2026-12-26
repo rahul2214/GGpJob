@@ -43,8 +43,8 @@ export const JOB_FORM_STEPS = [
   {
     id: 'package',
     title: 'Package',
-    description: 'Pay, sponsorship and how to apply.',
-    fields: ['salaryCurrency', 'salaryMin', 'salaryMax', 'visaSponsorship', 'jobLink'],
+    description: 'Pay and how to apply.',
+    fields: ['salaryCurrency', 'salaryMin', 'salaryMax', 'jobLink'],
   },
 ] as const;
 

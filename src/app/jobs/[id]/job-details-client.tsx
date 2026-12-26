@@ -402,14 +402,6 @@ function JobDetailsContent({ jobId }: { jobId?: string } = {}) {
                                                     <span className="text-gray-500 font-medium text-sm">ID: {job.jobId}</span>
                                                 </>
                                             )}
-                                            {job.visaSponsorship && (
-                                                <>
-                                                    <div className="w-1 h-1 rounded-full bg-gray-300" />
-                                                    <Badge variant="outline" className="bg-sky-50 text-sky-700 border-sky-200 font-bold text-xs py-0.5 px-2.5 rounded-full">
-                                                        ✈ Visa Sponsorship Offered
-                                                    </Badge>
-                                                </>
-                                            )}
                                         </div>
                                     </div>
 
@@ -561,20 +553,6 @@ function JobDetailsContent({ jobId }: { jobId?: string } = {}) {
                                                 <div className="font-bold text-slate-900">{job.experienceLevel || 'Not Disclosed'}</div>
                                             </div>
                                         </div>
-                                        <div className="flex items-center gap-3 text-sm sm:text-base">
-                                            <div>
-                                                <div className="text-xs text-muted-foreground uppercase tracking-wider font-bold">Visa Sponsorship</div>
-                                                <div className="font-bold text-slate-900 mt-0.5">
-                                                    {job.visaSponsorship ? (
-                                                        <span className="text-sky-700 dark:text-sky-400 font-extrabold flex items-center gap-1">
-                                                            ✈ Available / Offered
-                                                        </span>
-                                                    ) : (
-                                                        <span className="text-slate-500 font-medium">Not Offered</span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
                                     </div>
 
                                     {/* Candidate Skill Match & Compatibility Panel for Job Seekers */}
@@ -679,8 +657,8 @@ function JobDetailsContent({ jobId }: { jobId?: string } = {}) {
                                         {renderFormattedDescription(job.description)}
                                     </div>
 
-                                    {/* Secondary Info: Job Type, Workplace, Visa Sponsorship */}
-                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-4 mt-8 border-t pt-8">
+                                    {/* Secondary Info: Job Type, Workplace */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 mt-8 border-t pt-8">
                                         <div className="text-sm">
                                             <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Job Type</div>
                                             <div className="font-bold text-slate-800">{job.type || 'Not Disclosed'}</div>
@@ -688,12 +666,6 @@ function JobDetailsContent({ jobId }: { jobId?: string } = {}) {
                                         <div className="text-sm">
                                             <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Workplace</div>
                                             <div className="font-bold text-slate-800">{job.workplaceType || 'Not Disclosed'}</div>
-                                        </div>
-                                        <div className="text-sm">
-                                            <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Visa Sponsorship</div>
-                                            <div className="font-bold text-slate-800">
-                                                {job.visaSponsorship ? '✈ Available / Offered' : 'Not Offered'}
-                                            </div>
                                         </div>
                                     </div>
 

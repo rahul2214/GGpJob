@@ -66,7 +66,6 @@ export interface User {
   gender?: string;
   maritalStatus?: string;
   dateOfBirth?: string;
-  category?: string;
   // Diversity and Inclusion
   disabilityStatus?: string;
   militaryExperience?: string;
@@ -85,8 +84,6 @@ export interface User {
   openToRelocation?: boolean;
   openWorldwide?: boolean;
   workAuthorization?: string[];
-  visaRequirement?: string;
-  visaRequirementId?: number;
   workplaceTypeId?: number;
   workplaceType?: string;
   preferredLanguages?: string[];
@@ -242,10 +239,7 @@ export interface Job {
   industry?: string;
   // 17. Job Function
   jobFunction?: string;
-  // 18. Visa Sponsorship
-  visaSponsorship?: boolean;
-  visa_sponsorship?: boolean;
-  // 19. Work Authorization Requirement
+  // 18. Work Authorization Requirement
   workAuthorizationRequirement?: string[];
   work_authorization_requirement?: string[];
   // 20. Languages
@@ -451,17 +445,9 @@ export interface PersonalDetails {
     gender?: string;
     maritalStatus?: string;
     dateOfBirth?: string;
-    category?: string;
     disabilityStatus?: string;
     militaryExperience?: string;
     careerBreak?: string;
-}
-
-export interface VisaRequirement {
-    id: number;
-    name: string;
-    description?: string;
-    createdAt?: string;
 }
 
 export type {

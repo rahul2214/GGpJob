@@ -1182,15 +1182,14 @@ export default function AdminCRMPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { name: "Skills Match & Proficiency", weight: "25%", color: "bg-indigo-600" },
-                  { name: "Preferred Job Titles & Role", weight: "15%", color: "bg-blue-600" },
-                  { name: "Location & Country Match", weight: "15%", color: "bg-emerald-600" },
+                  { name: "Skills Match & Proficiency", weight: "27%", color: "bg-indigo-600" },
+                  { name: "Preferred Job Titles & Role", weight: "16%", color: "bg-blue-600" },
+                  { name: "Location & Country Match", weight: "16%", color: "bg-emerald-600" },
                   { name: "Experience Level Alignment", weight: "10%", color: "bg-amber-500" },
                   { name: "Remote / Hybrid Preference", weight: "8%", color: "bg-purple-600" },
                   { name: "Employment Type (Full-time)", weight: "7%", color: "bg-teal-600" },
                   { name: "Salary Range Expectation", weight: "5%", color: "bg-rose-500" },
                   { name: "Preferred Industry Domain", weight: "5%", color: "bg-cyan-600" },
-                  { name: "Visa Sponsorship Need", weight: "4%", color: "bg-indigo-400" },
                   { name: "Work Authorization Status", weight: "3%", color: "bg-slate-600" },
                   { name: "Language Proficiency", weight: "3%", color: "bg-slate-500" },
                 ].map((item, idx) => (

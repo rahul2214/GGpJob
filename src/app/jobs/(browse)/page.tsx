@@ -24,7 +24,7 @@ import { matchesCountry } from "@/lib/recommendation-engine";
 
 // ─── Tab config ────────────────────────────────────────────────────────────
 
-type TabKey = "all" | "recommended" | "near-you" | "recent" | "skills" | "visa";
+type TabKey = "all" | "recommended" | "near-you" | "recent" | "skills";
 
 interface TabConfig {
   label: string;
@@ -80,17 +80,9 @@ const TAB_CONFIG: Record<TabKey, TabConfig> = {
     subtitle: "Jobs requiring the exact skills listed in your profile, ranked by overlap.",
     requiresLogin: true,
   },
-  visa: {
-    label: "Visa Sponsorship",
-    icon: <Globe className="w-3.5 h-3.5" />,
-    color: "text-indigo-600 dark:text-indigo-400",
-    badge: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/20 dark:text-indigo-400",
-    title: "Visa Sponsorship Jobs",
-    subtitle: "Companies offering work visa or permit sponsorship for international candidates.",
-  },
 };
 
-const TABS: TabKey[] = ["all", "recommended", "near-you", "recent", "skills", "visa"];
+const TABS: TabKey[] = ["all", "recommended", "near-you", "recent", "skills"];
 
 // ─── Matching helpers ───────────────────────────────────────────────────────
 
@@ -200,11 +192,6 @@ function scoreRecommended(job: Job, user: any): number {
     userIndustries.some((ind) => jobIndustry.includes(normalize(ind)))
   )
     score += 10;
-
-  // Visa
-  const userNeedsVisa = user?.visaRequirement;
-  if (userNeedsVisa && (job.visaSponsorship || (job as any).visa_sponsorship))
-    score += 15;
 
   return score;
 }
@@ -371,9 +358,6 @@ function JobSearchContent() {
     // For recent tab, restrict to last 7 days server-side too
     if (activeTab === "recent") p.posted = "7";
 
-    // For visa tab, filter server-side
-    if (activeTab === "visa") p.visa = "true";
-
     // Paginate only on All Jobs; for smart tabs we fetch more and filter client-side
     if (activeTab === "all") {
       p.page = String(page);
@@ -465,11 +449,6 @@ function JobSearchContent() {
           .sort((a, b) => b.score - a.score)
           .map((r) => r.job);
       }
-
-      case "visa":
-        return searched.filter(
-          (j) => j.visaSponsorship || (j as any).visa_sponsorship
-        );
 
       default:
         return searched;

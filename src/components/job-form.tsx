@@ -268,7 +268,6 @@ export function JobForm({ job }: JobFormProps) {
     jobLink: z.string().url("Please enter a valid URL.").optional().or(z.literal('')),
     skillIds: z.array(z.string()).min(1, "At least one required skill is required."),
     benefitIds: z.array(z.string()).optional(),
-    visaSponsorship: z.boolean().default(false),
     workAuthorizationRequirement: z.array(z.string()).optional(),
     languages: z.array(z.string()).optional(),
     companyVerification: z.boolean().default(false),
@@ -448,7 +447,6 @@ export function JobForm({ job }: JobFormProps) {
       workplaceTypeId: job?.workplaceTypeId || "",
       skillIds: job?.skillIds || [],
       benefitIds: job?.benefitIds || [],
-      visaSponsorship: job?.visaSponsorship ?? (job as any)?.visa_sponsorship ?? false,
       workAuthorizationRequirement: job?.workAuthorizationRequirement || (job as any)?.work_authorization_requirement || [],
       languages: job?.languages || [],
       companyVerification: job?.companyVerification ?? (job as any)?.company_verification ?? false,
@@ -535,7 +533,6 @@ export function JobForm({ job }: JobFormProps) {
         workplaceTypeId: job.workplaceTypeId || "",
         skillIds: job.skillIds || [],
         benefitIds: job.benefitIds || [],
-        visaSponsorship: job.visaSponsorship ?? (job as any)?.visa_sponsorship ?? false,
         workAuthorizationRequirement: job.workAuthorizationRequirement || (job as any)?.work_authorization_requirement || [],
         languages: job.languages || [],
         companyVerification: job.companyVerification ?? (job as any)?.company_verification ?? false,
@@ -591,9 +588,6 @@ export function JobForm({ job }: JobFormProps) {
         if (normNum(data.maxExperience) !== normNum(job.maxExperience)) finalBody.maxExperience = data.maxExperience;
         if (normNum(data.vacancies) !== normNum(job.vacancies)) finalBody.vacancies = data.vacancies;
         if (norm(data.remoteType) !== norm(job.remoteType)) finalBody.remoteType = data.remoteType;
-        if (Boolean(data.visaSponsorship) !== Boolean(job.visaSponsorship ?? (job as any).visa_sponsorship)) {
-          finalBody.visaSponsorship = data.visaSponsorship;
-        }
         if (norm(data.companyOverview) !== norm((job as any).companyOverview)) finalBody.companyOverview = data.companyOverview;
         if (norm(data.companyWebsite) !== norm((job as any).companyWebsite)) finalBody.companyWebsite = data.companyWebsite;
         if (norm(data.companyLinkedinUrl) !== norm(job.companyLinkedinUrl)) finalBody.companyLinkedinUrl = data.companyLinkedinUrl;
@@ -669,7 +663,6 @@ export function JobForm({ job }: JobFormProps) {
           salaryCurrency: data.salaryCurrency,
           industry: data.industry,
           jobFunction: data.jobFunction,
-          visaSponsorship: data.visaSponsorship,
           workAuthorizationRequirement: data.workAuthorizationRequirement || [],
           languages: data.languages || [],
           companyVerification: data.companyVerification,
@@ -1469,25 +1462,6 @@ export function JobForm({ job }: JobFormProps) {
               )}
             />
           </div>
-
-          <FormField
-            control={form.control}
-            name="visaSponsorship"
-            render={({ field }) => (
-              <FormItem className="flex items-center justify-between rounded-xl p-3 bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800">
-                <div className="space-y-0.5">
-                  <FormLabel className="text-sm font-semibold text-slate-800 dark:text-slate-200 cursor-pointer">Visa Sponsorship</FormLabel>
-                  <p className="text-xs text-slate-500">Enable if work visa sponsorship is offered</p>
-                </div>
-                <FormControl>
-                  <Switch
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                  />
-                </FormControl>
-              </FormItem>
-            )}
-          />
 
           <FormField
             control={form.control}

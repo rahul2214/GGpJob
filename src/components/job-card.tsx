@@ -156,11 +156,6 @@ export default function JobCard({ job, isApplied = false, onSaveToggle }: JobCar
             </div>
 
             <div className="flex items-center gap-1.5 flex-wrap">
-              {job.visaSponsorship && (
-                <Badge variant="outline" className="text-sky-700 dark:text-sky-300 font-semibold text-[10px] py-0 px-1.5 rounded">
-                  Visa Sponsored
-                </Badge>
-              )}
               {job.isBoosted && (
                 <Badge className="bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800 font-semibold text-[10px] py-0 px-1.5 rounded">
                   Featured

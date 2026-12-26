@@ -17,7 +17,6 @@ const REFERENCE_CACHE_PREFIXES = [
   '/api/currencies',
   '/api/experience-levels',
   '/api/notice-periods',
-  '/api/visa-requirements',
   '/api/company-sizes',
   '/api/screening-question-types',
 ];

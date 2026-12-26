@@ -30,7 +30,6 @@ const formSchema = z.object({
   gender: z.string().min(1, "Please select gender."),
   maritalStatus: z.string().min(1, "Please select marital status."),
   dateOfBirth: z.string().min(1, "Please provide your date of birth."),
-  category: z.string().min(1, "Please select your category."),
 });
 
 type PersonalDetailsFormValues = z.infer<typeof formSchema>;
@@ -49,7 +48,6 @@ export function PersonalDetailsForm({ user }: PersonalDetailsFormProps) {
       gender: user.gender || "",
       maritalStatus: user.maritalStatus || "",
       dateOfBirth: user.dateOfBirth || "",
-      category: user.category || "",
     },
   });
   
@@ -65,7 +63,6 @@ export function PersonalDetailsForm({ user }: PersonalDetailsFormProps) {
         gender: user.gender || "",
         maritalStatus: user.maritalStatus || "",
         dateOfBirth: user.dateOfBirth || "",
-        category: user.category || "",
       });
     }
   }, [user?.uuid, reset]); // Removed 'user' object as dependency to keep reference stable
@@ -224,30 +221,6 @@ export function PersonalDetailsForm({ user }: PersonalDetailsFormProps) {
                                 />
                             </PopoverContent>
                         </Popover>
-                        <FormMessage />
-                    </FormItem>
-                )}
-            />
-            <FormField
-                control={form.control}
-                name="category"
-                render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Category</FormLabel>
-                        <Select onValueChange={field.onChange} value={field.value || ''}>
-                            <FormControl>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select category" />
-                                </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                <SelectItem value="General">General</SelectItem>
-                                <SelectItem value="OBC">OBC</SelectItem>
-                                <SelectItem value="SC">SC</SelectItem>
-                                <SelectItem value="ST">ST</SelectItem>
-                                <SelectItem value="EWS">EWS</SelectItem>
-                            </SelectContent>
-                        </Select>
                         <FormMessage />
                     </FormItem>
                 )}

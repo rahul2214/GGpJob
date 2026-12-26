@@ -133,7 +133,7 @@ function ProfileContent() {
     );
   }
 
-  const hasPersonalDetails = profileUser.gender || profileUser.maritalStatus || profileUser.dateOfBirth || profileUser.category;
+  const hasPersonalDetails = profileUser.gender || profileUser.maritalStatus || profileUser.dateOfBirth;
   const hasDiversityDetails = profileUser.disabilityStatus || profileUser.militaryExperience || profileUser.careerBreak;
 
   return (
@@ -484,7 +484,6 @@ function ProfileContent() {
                 { label: "Gender", value: profileUser.gender },
                 { label: "Marital Status", value: profileUser.maritalStatus },
                 { label: "Date of Birth", value: profileUser.dateOfBirth ? format(new Date(profileUser.dateOfBirth), "PPP") : null },
-                { label: "Category", value: profileUser.category },
               ].filter(f => f.value).map(f => (
                 <div key={f.label} className="flex items-center gap-3 text-sm">
                   <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />

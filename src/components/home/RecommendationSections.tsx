@@ -178,11 +178,6 @@ export default function RecommendationSections() {
     return scoredJobs.filter(j => j.type === 'Internship' || (j.type || '').toLowerCase().includes('intern') || (j.title || '').toLowerCase().includes('intern'));
   }, [scoredJobs]);
 
-  // Section 11: Visa Sponsorship Jobs
-  const visaJobs = useMemo(() => {
-    return scoredJobs.filter(j => j.visaSponsorship === true || j.visa_sponsorship === true || (j.description || '').toLowerCase().includes('visa sponsorship'));
-  }, [scoredJobs]);
-
   if (loading) {
     return (
       <div className="space-y-6">
@@ -256,16 +251,6 @@ export default function RecommendationSections() {
        
         jobs={internshipJobs.length > 0 ? internshipJobs : recentlyPosted.slice(0, 5)}
       />
-
-      {/* 11. Visa Sponsorship Jobs — logged-in only */}
-      {user && visaJobs.length > 0 && (
-        <JobSectionCarousel
-          title="Visa Sponsorship Jobs"
-          subtitle="International roles offering work visa sponsorship"
-        
-          jobs={visaJobs}
-        />
-      )}
 
     </div>
   );

@@ -70,7 +70,6 @@ const personalDetailsSchema = z.object({
     gender: z.string().optional(),
     maritalStatus: z.string().optional(),
     dateOfBirth: z.string().optional(),
-    category: z.string().optional(),
     disabilityStatus: z.string().optional(),
     militaryExperience: z.string().optional(),
     careerBreak: z.string().optional(),
@@ -100,7 +99,7 @@ const defaultValues = {
     projects: { name: '', description: '', url: '', startDate: '', endDate: '', isCurrent: false },
     languages: { language: '', proficiency: 'Beginner' as const },
     skills: { name: '', uuid: '', proficiencyLevel: 'beginner' as const, yearsExperience: 0 },
-    personal: { gender: '', maritalStatus: '', dateOfBirth: '', category: '', disabilityStatus: '', militaryExperience: '', careerBreak: '' },
+    personal: { gender: '', maritalStatus: '', dateOfBirth: '', disabilityStatus: '', militaryExperience: '', careerBreak: '' },
 };
 
 type FormData = z.infer<typeof educationSchema> | z.infer<typeof employmentSchema> | z.infer<typeof projectSchema> | z.infer<typeof languageSchema> | z.infer<typeof skillSchema> | z.infer<typeof personalDetailsSchema>;
@@ -441,21 +440,6 @@ export const ProfileSectionForm = ({
                                 <FormItem>
                                     <FormLabel>Date of Birth</FormLabel>
                                     <FormControl><Input type="date" {...field} /></FormControl>
-                                </FormItem>
-                            )} />
-                            <FormField control={form.control} name="category" render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Category</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl><SelectTrigger><SelectValue placeholder="Select category" /></SelectTrigger></FormControl>
-                                        <SelectContent>
-                                            <SelectItem value="General">General</SelectItem>
-                                            <SelectItem value="OBC">OBC</SelectItem>
-                                            <SelectItem value="SC">SC</SelectItem>
-                                            <SelectItem value="ST">ST</SelectItem>
-                                            <SelectItem value="Other">Other</SelectItem>
-                                        </SelectContent>
-                                    </Select>
                                 </FormItem>
                             )} />
                         </div>
